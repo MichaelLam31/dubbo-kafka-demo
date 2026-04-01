@@ -1,0 +1,49 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service
+  
+  # Kafka配置
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+# Dubbo配置
+dubbo:
+  scan:
+    base-packages: com.example.demo.service
+  protocol:
+    name: dubbo
+    port: -1  # 消费者不需要暴露端口
+  registry:
+    address: zookeeper://localhost:2181
+    check: false
+  consumer:
+    check: false
+    timeout: 5000
+    retries: 0
+
+# 日志配置
+logging:
+  level:
+    com.example.demo: DEBUG
+    org.apache.dubbo: INFO
+    org.springframework.kafka: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
